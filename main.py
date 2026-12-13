@@ -12,3 +12,44 @@ TOKEN = os.environ.get("DISCORD_TOKEN")
 if not TOKEN:
     raise RuntimeError("DISCORD_TOKENが設定されていません")
 
+def check_divisor(num):
+    i = num
+    divisor_list = []
+    while i < 1:
+        check = num/i
+        if isinstance(check, int):
+            divisor_list.append(check)
+            i = i-1
+        else:
+            i = i-1
+    return divisor_list
+
+def mathq(level, operation)
+   if level = 1 
+        match operations:
+            case 1:
+                num1 = random.randit(1, 100)
+                num2 = random.randit(1, 100)
+                result = num1+num2
+                q_txt = f"{num1}+{num2}は？"
+            case 2:
+                num1 = random.randit(1, 100)
+                num2 = random.randit(1, num1)
+                result = num1-num2
+                q_txt = f"{num1}-{num2}は？"
+            case 3:
+                num1 = random.randit(1,10)
+                num2 = random.randit(1,100)
+                result = num1*num2
+                q_txt = f"{num1}×{num2}は？"
+            case 4:
+                num1 = random.randit(1, 100)
+                divisor_list = check_divisor(num1)
+                num2 = divisor_list[random.randit(1,len(divisor_list))-1]
+                result = num1/num2
+                q_txt = f"{num1}÷{num2}は？"
+            return q_txt
+
+#メモ
+op = operation or random.randit(1, 4)
+lev = level or random.randit(1, )
