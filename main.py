@@ -26,7 +26,7 @@ def check_divisor(num):
 
 def mathq(level, operation)
    if level = 1 
-        match operations:
+        match operation:
             case 1:
                 num1 = random.randit(1, 100)
                 num2 = random.randit(1, 100)
@@ -48,7 +48,7 @@ def mathq(level, operation)
                 num2 = divisor_list[random.randit(1,len(divisor_list))-1]
                 result = num1/num2
                 q_txt = f"{num1}÷{num2}は？"
-            return q_txt
+            return q_txt, result
 
 #メモ
 op = operation or random.randit(1, 4)
