@@ -68,9 +68,33 @@ def mathq(level, operation)
                 result = f"x={num1},y={num2}"
                 q_txt = "x{op_symbols[op_decide1]}y={results[op_decide1]}\nx{op_symbols[op_decide2]}y={results[op_decide2]}"
             case 2:
-                num1 = random.randit(1, 10)
-                num2 = ranodm.randit(1, 10)
-                coefficient = random.randit(1, 2)
+                num1 = random.randit(-10, 10)
+                num2 = ranodm.randit(-10, 10)
+                coefficient1 = random.randit(1, 2)
+                coefficient2 = random.randit(1, 2)
+                if coefficient1*coefficient2 == 1:
+                    if -num1-num2 < 0:
+                        if -num1*-num2 < 0:
+                            q_txt = f"x²+{-num1-num2}{num1*num2}"
+                        else:
+                            q_txt = f"x²+{-num1-num2}+{num1*num2}"
+                    else:
+                        if -num1*-num2 < 0:
+                            q_txt = f"x²{-num1-num2}{num1*num2}"
+                        else:
+                            q_txt = f"x²{-num1-num2}+{num1*num2}"
+                else:
+                    if -num1*coefficient1-num2*coefficient2 < 0:
+                        if -num1*-num2 < 0:
+                            q_txt = f"{coefficient1*coefficient2}x²+{-num1*coefficient1-num2*coefficient2}{num1*num2}"
+                        else:
+                            q_txt = f"{coefficient1*coefficient2}x²+{-num1*coefficient1-num2*coefficient2}+{num1*num2}"
+                    else:
+                        if -num1*-num2 < 0:
+                            q_txt = f"{coefficient1*coefficient2}x²{-num1*coefficient1-num2*coefficient2}{num1*num2}"
+                        else:
+                            q_txt = f"{coefficient1*coefficient2}x²{-num1*coefficient1-num2*coefficient2}+{num1*num2}"
+                    
 
 #メモ
 op = operation or random.randit(1, 4)
