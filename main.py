@@ -134,3 +134,5 @@ def mathq(level, operation)
 #メモ
 op = operation or random.randit(1, 4)
 lev = level or random.randit(1, )
+
+client.run(TOKEN)
