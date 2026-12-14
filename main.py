@@ -15,7 +15,7 @@ if not TOKEN:
 def check_divisor(num):
     i = num
     divisor_list = []
-    while i < 1:
+    while i > 1:
         check = num/i
         if isinstance(check, int):
             divisor_list.append(check)
@@ -63,7 +63,7 @@ def mathq(level, operation)
                 op_symbols = ["+", "-", "×", "÷"]
                 op_decide1 = random.randit(0, len(results)-1)
                 op_decide2 = random.randit(0, len(results)-1)
-                while op_decide1 != op_decide2:
+                while op_decide1 == op_decide2:
                     op_decide2 = random.randit(0, len(results)-1)
                 result = f"x={num1},y={num2}"
                 q_txt = " x{op_symbols[op_decide1]}y={results[op_decide1]}\n x{op_symbols[op_decide2]}y={results[op_decide2]}"
