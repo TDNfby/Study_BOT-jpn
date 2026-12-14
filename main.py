@@ -66,7 +66,7 @@ def mathq(level, operation)
                 while op_decide1 != op_decide2:
                     op_decide2 = random.randit(0, len(results)-1)
                 result = f"x={num1},y={num2}"
-                q_txt = "x{op_symbols[op_decide1]}y={results[op_decide1]}\nx{op_symbols[op_decide2]}y={results[op_decide2]}"
+                q_txt = " x{op_symbols[op_decide1]}y={results[op_decide1]}\n x{op_symbols[op_decide2]}y={results[op_decide2]}"
             case 2:
                 num1 = random.randit(-10, 10)
                 num2 = ranodm.randit(-10, 10)
