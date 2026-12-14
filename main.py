@@ -31,7 +31,7 @@ def big_divisor(num1,num2):
     div_list1 = check_divisor(num1)
     div_list2 = check_divisor(num2)
     if len(div_list1) < len(div_list2):
-        while i+1 != len(div_list1):
+        while i != len(div_list1):
             check = num2/div_list1[i]
             if isinstance(check, int):
                 biggest_divisor = div_list1[i]
@@ -39,7 +39,7 @@ def big_divisor(num1,num2):
             else:
                 i = i+1
     else:
-        while i+1 != len(div_list2):
+        while i != len(div_list2):
             check = num1/div_list2[i]
             if isinstance(check, int):
                 biggest_divisor = div_list2[i]
@@ -73,7 +73,7 @@ def mathq(level, operation)
                 result = num1/num2
                 q_txt = f"{num1}÷{num2}は？"
             return q_txt, result
-    if level == 2:
+    elif level == 2:
         match operation:
             case 1:
                 num1 = random.randit(1, 100)
@@ -97,6 +97,7 @@ def mathq(level, operation)
                 coefficient1 = random.randit(1, 2)
                 coefficient2 = random.randit(1, 2)
                 if coefficient1*coefficient2 == 1:
+                    result = f"x={num1},{num2}"
                     if -num1-num2 < 0:
                         if -num1*-num2 < 0:
                             q_txt = f"x²+{-num1-num2}{num1*num2}"
@@ -108,6 +109,15 @@ def mathq(level, operation)
                         else:
                             q_txt = f"x²{-num1-num2}+{num1*num2}"
                 else:
+                    check1 = num1/coefficient1
+                    check2 = num2/coefficient2
+                    if isinstance(check1, int):
+                        if isinstance(check2, int):
+                            result = f"x={check1},{check2}"
+                        else:
+                            result = f"x={check1},{num2}/{coefficient2}"
+                    else:
+                        result = f"x={num1}/{coefficient1},{num2}/{coefficient2}"
                     if -num1*coefficient1-num2*coefficient2 < 0:
                         if -num1*-num2 < 0:
                             q_txt = f"{coefficient1*coefficient2}x²+{-num1*coefficient1-num2*coefficient2}{num1*num2}"
@@ -118,6 +128,7 @@ def mathq(level, operation)
                             q_txt = f"{coefficient1*coefficient2}x²{-num1*coefficient1-num2*coefficient2}{num1*num2}"
                         else:
                             q_txt = f"{coefficient1*coefficient2}x²{-num1*coefficient1-num2*coefficient2}+{num1*num2}"
+            case 3:
                     
 
 #メモ
