@@ -25,7 +25,7 @@ def check_divisor(num):
     divisor_list.append(num)
     return divisor_list
 
-def biggest_divisor(num1,num2):
+def big_divisor(num1,num2):
     biggest_divisor = 1
     i = 0
     div_list1 = check_divisor(num1)
