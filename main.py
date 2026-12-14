@@ -22,7 +22,31 @@ def check_divisor(num):
             i = i-1
         else:
             i = i-1
+    divisor_list.append(num)
     return divisor_list
+
+def common_big_divisor(num1,num2):
+    biggest_divisor = 1
+    i = 0
+    div_list1 = check_divisor(num1)
+    div_list2 = check_divisor(num2)
+    if len(div_list1) < len(div_list2):
+        while i+1 != len(div_list1):
+            check = num2/div_list1[i]
+            if isinstance(check, int):
+                biggest_divisor = div_list1[i]
+                i = i+1
+            else:
+                i = i+1
+    else:
+        while i+1 != len(div_list2):
+            check = num1/div_list2[i]
+            if isinstance(check, int):
+                biggest_divisor = div_list2[i]
+                i = i+1
+            else:
+                i = i+1
+    return biggest_divisor
 
 def mathq(level, operation)
    if level == 1
