@@ -143,35 +143,42 @@ def mathq(level, operation)
                     hyphen13 = True
                 else:
                     num13 = num3-num1
-                    hyhen13 = False
+                    hyphen13 = False
                 if num2-nunm4 > 0:
                     num24 = num2-4
                     hyphen13 = True
                 else:
                     num24 = num4-num2
                     hyphen24 = False
-                common = big_divisor(num13,num24)
-                if isinstance(num24/num13, int):
+                common = common_big_divisor(num13,num24)
+                if isinstance(num24%num13 == 0):
                     incline = (num2-num4)/(num1-num3)
-                    section = num2-num1*incline
-                    if section > 0:
-                        section = f"+{section}"
                 else:
                     if num2-4/num1-3 < 0:
                         incline = f"-({num24/common}/{num13/common})"
                     else:
                         incline = f"({num24/common}/{num13/common})"
-                    section = num2-num1*(num2-num4)/(num1-num3)
-                    if section > 0:
-                        section = f"+{section}"
-                if section == 0:
-                    result = f"y={incline}x"
-                else:
-                    result = f"y={incline}x{section}"
+                    check = num2-num1*(num2-num4)/(num1-num3)
+                    if isinstance(check, int):
+                        if check > 0:
+                            section = f"+{check}"
+                        else:
+                            section = check
+                    else:
+                        sect_frac = num13/common
+                        if check > 0:
+                            section = f"+{sect_frac*num2-sect_frac*num1*((num2-num4)/(num1-num3))}/{sect_frac}"
+                        else:
+                            section = f"{sect_frac*num2-sect_frac*num1*((num2-num4)/(num1-num3))}/{sect_frac}"
+                    if int(section) == 0:
+                        result = f"y={incline}x"
+                    else:
+                        result = f"y={incline}x{section}"
             case 4:
 
 #メモ
 op = operation or random.randit(1, 4)
 lev = level or random.randit(1, )
+
 
 client.run(TOKEN)
