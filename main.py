@@ -52,32 +52,32 @@ def mathq(level, operation)
    if level == 1
         match operation:
             case 1:
-                num1 = random.randit(1, 100)
-                num2 = random.randit(1, 100)
+                num1 = random.randint(1, 100)
+                num2 = random.randint(1, 100)
                 result = num1+num2
                 q_txt = f"{num1}+{num2}は？"
             case 2:
-                num1 = random.randit(1, 100)
-                num2 = random.randit(1, num1)
+                num1 = random.randint(1, 100)
+                num2 = random.randint(1, num1)
                 result = num1-num2
                 q_txt = f"{num1}-{num2}は？"
             case 3:
-                num1 = random.randit(1,10)
-                num2 = random.randit(1,100)
+                num1 = random.randint(1,10)
+                num2 = random.randint(1,100)
                 result = num1*num2
                 q_txt = f"{num1}×{num2}は？"
             case 4:
-                num1 = random.randit(1, 100)
+                num1 = random.randint(1, 100)
                 divisor_list = check_divisor(num1)
-                num2 = divisor_list[random.randit(1, len(divisor_list))-1]
+                num2 = divisor_list[random.randint(1, len(divisor_list))-1]
                 result = num1/num2
                 q_txt = f"{num1}÷{num2}は？"
             return q_txt, result
     elif level == 2:
         match operation:
             case 1:
-                num1 = random.randit(1, 100)
-                num2 = random.randit(1, 100)
+                num1 = random.randint(1, 100)
+                num2 = random.randint(1, 100)
                 results = []
                 results.append(num1+num2)
                 results.append(num1-num2)
@@ -85,17 +85,17 @@ def mathq(level, operation)
                 if num2 in check_divisor(num1):
                     results.append(num1/num2)
                 op_symbols = ["+", "-", "×", "÷"]
-                op_decide1 = random.randit(0, len(results)-1)
-                op_decide2 = random.randit(0, len(results)-1)
+                op_decide1 = random.randint(0, len(results)-1)
+                op_decide2 = random.randint(0, len(results)-1)
                 while op_decide1 == op_decide2:
-                    op_decide2 = random.randit(0, len(results)-1)
+                    op_decide2 = random.randint(0, len(results)-1)
                 result = f"x={num1},y={num2}"
                 q_txt = " x{op_symbols[op_decide1]}y={results[op_decide1]}\n x{op_symbols[op_decide2]}y={results[op_decide2]}"
             case 2:
-                num1 = random.randit(-10, 10)
-                num2 = ranodm.randit(-10, 10)
-                coefficient1 = random.randit(1, 2)
-                coefficient2 = random.randit(1, 2)
+                num1 = random.randint(-10, 10)
+                num2 = ranodm.randint(-10, 10)
+                coefficient1 = random.randint(1, 2)
+                coefficient2 = random.randint(1, 2)
                 if coefficient1*coefficient2 == 1:
                     result = f"x={num1},{num2}"
                     if -num1-num2 < 0:
@@ -129,14 +129,14 @@ def mathq(level, operation)
                         else:
                             q_txt = f"{coefficient1*coefficient2}x²{-num1*coefficient1-num2*coefficient2}+{num1*num2}"
             case 3:
-                num1 = random.randit(-20, 20)
-                num2 = random.randit(-20, 20)
-                num3 = random.randit(-20, 20)
-                num4 = random.randit(-20, 20)
+                num1 = random.randint(-20, 20)
+                num2 = random.randint(-20, 20)
+                num3 = random.randint(-20, 20)
+                num4 = random.randint(-20, 20)
                 while num3 == num1:
-                    num3 = random.randit(-20, 20)
+                    num3 = random.randint(-20, 20)
                 while num4 == num2:
-                    num4 = random.randit(-20, 20)
+                    num4 = random.randint(-20, 20)
                 q_txt = f"2点A({num1},{num2}),B({num3},{num4})を通る直線の方程式を求めよ"
                 if num1-num3 > 0:
                     num13 = num1-num3
@@ -151,8 +151,24 @@ def mathq(level, operation)
                     num24 = num4-num2
                     hyphen24 = False
                 common = big_divisor(num13,num24)
-                if isinstance(num13/num24, int):
-                    section = 
+                if isinstance(num24/num13, int):
+                    incline = (num2-num4)/(num1-num3)
+                    section = num2-num1*incline
+                    if section > 0:
+                        section = f"+{section}"
+                else:
+                    if num2-4/num1-3 < 0:
+                        incline = f"-({num24/common}/{num13/common})"
+                    else:
+                        incline = f"({num24/common}/{num13/common})"
+                    section = num2-num1*(num2-num4)/(num1-num3)
+                    if section > 0:
+                        section = f"+{section}"
+                if section == 0:
+                    result = f"y={incline}x"
+                else:
+                    result = f"y={incline}x{section}"
+            case 4:
 
 #メモ
 op = operation or random.randit(1, 4)
