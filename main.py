@@ -91,7 +91,7 @@ def mathq(level, operation)
                 op_decide2 = random.randint(0, len(results)-1)
                 while op_decide1 == op_decide2:
                     op_decide2 = random.randint(0, len(results)-1)
-                result = f"x={num1},y={num2}"
+                result = f"x = {num1},y = {num2}"
                 q_txt = " x{op_symbols[op_decide1]}y={results[op_decide1]}\n x{op_symbols[op_decide2]}y={results[op_decide2]}"
             case 2:
                 num1 = random.randint(-10, 10)
@@ -113,11 +113,11 @@ def mathq(level, operation)
                 else:
                     check1 = num1/coefficient1
                     check2 = num2/coefficient2
-                    if isinstance(check1, int):
-                        if isinstance(check2, int):
-                            result = f"x={check1},{check2}"
+                    if num1%coefficient1 == 0:
+                        if num2%coefficient2 == 0:
+                            result = f"x = {check1},{check2}"
                         else:
-                            result = f"x={check1},{num2}/{coefficient2}"
+                            result = f"x = {check1},{num2}/{coefficient2}"
                     else:
                         result = f"x={num1}/{coefficient1},{num2}/{coefficient2}"
                     if -num1*coefficient1-num2*coefficient2 < 0:
