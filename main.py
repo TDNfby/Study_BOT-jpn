@@ -169,9 +169,9 @@ def mathq(level, operation)
                 else:
                     sect_frac = num13/common
                     if check > 0:
-                        section = f"+{sect_frac*num2-sect_frac*num1*((num2-num4)/(num1-num3))}/{sect_frac}"
+                        section = f"+{(sect_frac*num2)-(sect_frac*num1*((num2-num4)/(num1-num3)))}/{sect_frac}"
                     else:
-                        section = f"{sect_frac*num2-sect_frac*num1*((num2-num4)/(num1-num3))}/{sect_frac}"
+                        section = f"{(sect_frac*num2)-(sect_frac*num1*((num2-num4)/(num1-num3)))}/{sect_frac}"
                 if int(section) == 0:
                     result = f"y={incline}x"
                 else:
