@@ -12,6 +12,8 @@ TOKEN = os.environ.get("DISCORD_TOKEN")
 if not TOKEN:
     raise RuntimeError("DISCORD_TOKENが設定されていません")
 
+#作った時は標準ライブラリに最大公約数を求める関数があったことに気づきませんでした
+
 def check_divisor(num):
     i = num
     divisor_list = []
@@ -158,22 +160,22 @@ def mathq(level, operation)
                         incline = f"-({num24/common}/{num13/common})"
                     else:
                         incline = f"({num24/common}/{num13/common})"
-                    check = num2-num1*(num2-num4)/(num1-num3)
-                    if isinstance(check, int):
-                        if check > 0:
-                            section = f"+{check}"
-                        else:
-                            section = check
+                check = num2-num1*(num2-num4)/(num1-num3)
+                if isinstance(check, int):
+                    if check > 0:
+                        section = f"+{check}"
                     else:
-                        sect_frac = num13/common
-                        if check > 0:
-                            section = f"+{sect_frac*num2-sect_frac*num1*((num2-num4)/(num1-num3))}/{sect_frac}"
-                        else:
-                            section = f"{sect_frac*num2-sect_frac*num1*((num2-num4)/(num1-num3))}/{sect_frac}"
-                    if int(section) == 0:
-                        result = f"y={incline}x"
+                        section = check
+                else:
+                    sect_frac = num13/common
+                    if check > 0:
+                        section = f"+{sect_frac*num2-sect_frac*num1*((num2-num4)/(num1-num3))}/{sect_frac}"
                     else:
-                        result = f"y={incline}x{section}"
+                        section = f"{sect_frac*num2-sect_frac*num1*((num2-num4)/(num1-num3))}/{sect_frac}"
+                if int(section) == 0:
+                    result = f"y={incline}x"
+                else:
+                    result = f"y={incline}x{section}"
             case 4:
 
 #メモ
