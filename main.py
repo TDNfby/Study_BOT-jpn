@@ -152,7 +152,7 @@ def mathq(level, operation)
                 else:
                     num24 = num4-num2
                     hyphen24 = False
-                common = common_big_divisor(num13,num24)
+                common = big_divisor(num13,num24)
                 if isinstance(num24%num13 == 0):
                     incline = (num2-num4)/(num1-num3)
                 else:
@@ -160,7 +160,7 @@ def mathq(level, operation)
                         incline = f"-({num24/common}/{num13/common})"
                     else:
                         incline = f"({num24/common}/{num13/common})"
-                check = num2-num1*(num2-num4)/(num1-num3)
+                check = num2-num1*(num2-num4)//(num1-num3)
                 if isinstance(check, int):
                     if check > 0:
                         section = f"+{check}"
