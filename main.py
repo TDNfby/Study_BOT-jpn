@@ -129,7 +129,30 @@ def mathq(level, operation)
                         else:
                             q_txt = f"{coefficient1*coefficient2}x²{-num1*coefficient1-num2*coefficient2}+{num1*num2}"
             case 3:
-                    
+                num1 = random.randit(-20, 20)
+                num2 = random.randit(-20, 20)
+                num3 = random.randit(-20, 20)
+                num4 = random.randit(-20, 20)
+                while num3 == num1:
+                    num3 = random.randit(-20, 20)
+                while num4 == num2:
+                    num4 = random.randit(-20, 20)
+                q_txt = f"2点A({num1},{num2}),B({num3},{num4})を通る直線の方程式を求めよ"
+                if num1-num3 > 0:
+                    num13 = num1-num3
+                    hyphen13 = True
+                else:
+                    num13 = num3-num1
+                    hyhen13 = False
+                if num2-nunm4 > 0:
+                    num24 = num2-4
+                    hyphen13 = True
+                else:
+                    num24 = num4-num2
+                    hyphen24 = False
+                common = big_divisor(num13,num24)
+                if isinstance(num13/num24, int):
+                    section = 
 
 #メモ
 op = operation or random.randit(1, 4)
