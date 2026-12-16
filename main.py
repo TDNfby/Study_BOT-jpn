@@ -99,7 +99,7 @@ def mathq(level, operation)
                 coefficient1 = random.randint(1, 2)
                 coefficient2 = random.randint(1, 2)
                 if coefficient1*coefficient2 == 1:
-                    result = f"x={num1},{num2}"
+                    result = f"x = {num1},{num2}"
                     if -num1-num2 < 0:
                         if -num1*-num2 < 0:
                             q_txt = f"x²+{-num1-num2}{num1*num2}"
@@ -119,7 +119,7 @@ def mathq(level, operation)
                         else:
                             result = f"x = {check1},{num2}/{coefficient2}"
                     else:
-                        result = f"x={num1}/{coefficient1},{num2}/{coefficient2}"
+                        result = f"x = {num1}/{coefficient1},{num2}/{coefficient2}"
                     if -num1*coefficient1-num2*coefficient2 < 0:
                         if -num1*-num2 < 0:
                             q_txt = f"{coefficient1*coefficient2}x²+{-num1*coefficient1-num2*coefficient2}{num1*num2}"
