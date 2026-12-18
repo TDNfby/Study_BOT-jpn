@@ -51,7 +51,7 @@ def big_divisor(num1,num2):
     return biggest_divisor
 
 def mathq(level, operation)
-   if level == 1
+   if level == 1:
         match operation:
             case 1:
                 num1 = random.randint(1, 100)
